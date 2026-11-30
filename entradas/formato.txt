@@ -1,0 +1,25 @@
+FORMATO DE LOS ARCHIVOS DE ENTRADA
+==================================
+
+Cada archivo .txt de esta carpeta es una instancia del problema.
+
+Linea 1:   K M Nmin Nmax
+           K    = numero de temas
+           M    = numero de preguntas por tema
+           Nmin = minimo de encuestados por pregunta
+           Nmax = maximo de encuestados por pregunta
+
+Linea 2:   N   (numero total de encuestados)
+
+Siguientes N lineas, un encuestado por linea, separado por comas:
+           id,nombre,experticia,opinion
+
+Despues, por cada uno de los K temas:
+           una linea con el nombre del tema
+           M lineas, una por pregunta, con los id de sus encuestados
+           separados por espacios
+
+Las preguntas se numeran segun el orden en que aparecen:
+la primera pregunta del Tema 1 es la Pregunta 1.1, la segunda la 1.2, etc.
+
+Ejemplo: ver ejemplo_enunciado.txt (es la instancia del enunciado).
