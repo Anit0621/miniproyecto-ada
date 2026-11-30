@@ -1,0 +1,89 @@
+# Solucion 1: arreglos
+#
+# Los datos se guardan en arreglos (listas de Python usadas como arreglos):
+#   - un encuestado es una tupla (id, nombre, experticia, opinion)
+#   - una pregunta es un arreglo [codigo, encuestados, prom_opinion, prom_experticia, cantidad]
+#   - un tema es un arreglo [nombre, preguntas, prom_opinion, prom_experticia, cantidad]
+#
+# Uso: python solucion1.py [archivo_entrada]
+
+import sys
+from lector import leer_archivo
+
+# Posiciones de los datos de un encuestado
+ID = 0
+NOMBRE = 1
+EXPERTICIA = 2
+OPINION = 3
+
+# Posiciones de los datos de una pregunta o de un tema
+CODIGO = 0           # en un tema es su nombre
+ELEMENTOS = 1        # encuestados de la pregunta o preguntas del tema
+PROM_OPINION = 2
+PROM_EXPERTICIA = 3
+CANTIDAD = 4         # numero de encuestados
+
+
+def crear_pregunta(codigo, encuestados):
+    suma_opinion = 0
+    suma_experticia = 0
+    for e in encuestados:
+        suma_opinion = suma_opinion + e[OPINION]
+        suma_experticia = suma_experticia + e[EXPERTICIA]
+    n = len(encuestados)
+    return [codigo, encuestados, suma_opinion / n, suma_experticia / n, n]
+
+
+def crear_tema(nombre, preguntas):
+    # El promedio del tema es el promedio de los promedios de sus preguntas
+    suma_opinion = 0
+    suma_experticia = 0
+    cantidad = 0
+    for p in preguntas:
+        suma_opinion = suma_opinion + p[PROM_OPINION]
+        suma_experticia = suma_experticia + p[PROM_EXPERTICIA]
+        cantidad = cantidad + p[CANTIDAD]
+    m = len(preguntas)
+    return [nombre, preguntas, suma_opinion / m, suma_experticia / m, cantidad]
+
+
+def cargar_datos(encuestados, temas):
+    # Arreglo indexado por id para encontrar a cada encuestado en O(1)
+    max_id = 0
+    for e in encuestados:
+        if e[ID] > max_id:
+            max_id = e[ID]
+    por_id = [None] * (max_id + 1)
+    for e in encuestados:
+        por_id[e[ID]] = e
+
+    # Arreglo de temas, cada uno con su arreglo de preguntas
+    arreglo_temas = []
+    for i in range(len(temas)):
+        nombre_tema = temas[i][0]
+        ids_preguntas = temas[i][1]
+        arreglo_preguntas = []
+        for j in range(len(ids_preguntas)):
+            codigo = str(i + 1) + "." + str(j + 1)
+            arreglo_encuestados = []
+            for id_encuestado in ids_preguntas[j]:
+                arreglo_encuestados.append(por_id[id_encuestado])
+            arreglo_preguntas.append(crear_pregunta(codigo, arreglo_encuestados))
+        arreglo_temas.append(crear_tema(nombre_tema, arreglo_preguntas))
+
+    return arreglo_temas, por_id
+
+
+# Prueba rapida: python solucion1.py entradas/ejemplo_enunciado.txt
+if __name__ == "__main__":
+    ruta = "entradas/ejemplo_enunciado.txt"
+    if len(sys.argv) > 1:
+        ruta = sys.argv[1]
+
+    k, m, n_min, n_max, encuestados, temas = leer_archivo(ruta)
+    arreglo_temas, por_id = cargar_datos(encuestados, temas)
+    for tema in arreglo_temas:
+        print(tema[CODIGO], tema[PROM_OPINION], tema[PROM_EXPERTICIA], tema[CANTIDAD])
+        for pregunta in tema[ELEMENTOS]:
+            print("   ", pregunta[CODIGO], pregunta[PROM_OPINION],
+                  pregunta[PROM_EXPERTICIA], pregunta[CANTIDAD])
