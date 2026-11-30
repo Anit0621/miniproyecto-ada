@@ -1,0 +1,48 @@
+3 3 2 5
+34
+1,Juan Moreno,0,6
+2,Santiago Ortiz,0,7
+3,Isabella Salazar,3,9
+4,Juan Sanchez,0,0
+5,Sofia Cardenas,8,0
+6,Mariana Rios,3,6
+7,Samuel Garcia,8,3
+8,Gabriela Moreno,8,3
+9,Lucas Gonzalez,10,3
+10,Gabriela Ruiz,0,6
+11,Felipe Cardenas,1,2
+12,Sara Salazar,4,1
+13,Samuel Sanchez,8,6
+14,Laura Rios,3,4
+15,Daniel Mejia,7,8
+16,Mariana Mejia,0,7
+17,Mateo Salazar,6,6
+18,David Perez,5,8
+19,Manuela Rios,5,1
+20,Gabriela Rios,8,1
+21,Sebastian Rojas,6,5
+22,Andres Salazar,0,7
+23,Alejandro Ruiz,9,9
+24,Paula Gomez,10,2
+25,Sebastian Rojas,3,0
+26,Camila Herrera,8,3
+27,Mariana Rojas,5,9
+28,Lucas Castro,4,10
+29,Felipe Ortiz,0,6
+30,Samuel Rojas,2,8
+31,Felipe Fernandez,6,0
+32,Andres Vasquez,9,8
+33,Camila Rojas,6,7
+34,Lucas Ramirez,5,0
+Tema 1
+7 33 12
+11 10
+16 34 25 31
+Tema 2
+29 14
+4 5 17 13 23
+15 1 20 24 32
+Tema 3
+9 27 3 28 19
+18 6 21 8 26
+2 30 22
