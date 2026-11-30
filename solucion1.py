@@ -190,26 +190,50 @@ def lista_encuestados(por_id):
     return counting_sort(lista, EXPERTICIA)
 
 
-# Prueba rapida: python solucion1.py entradas/ejemplo_enunciado.txt
+# ---------------------------------------------------------------
+# Solucion completa y salida
+# ---------------------------------------------------------------
+
+def resolver(encuestados, temas):
+    # Carga los datos en los arreglos y hace todos los ordenamientos
+    arreglo_temas, por_id = cargar_datos(encuestados, temas)
+    ordenar_encuestados(arreglo_temas)
+    ordenar_preguntas_y_temas(arreglo_temas)
+    lista = lista_encuestados(por_id)
+    return arreglo_temas, lista
+
+
+def promedio_texto(valor):
+    # El promedio entre corchetes y con 2 decimales, por ejemplo [8.25]
+    return "[" + format(valor, ".2f") + "]"
+
+
+def mostrar_resultado(temas, lista):
+    for tema in temas:
+        print(promedio_texto(tema[PROM_OPINION]) + " " + tema[CODIGO] + ":")
+        for pregunta in tema[ELEMENTOS]:
+            ids = ""
+            for i in range(len(pregunta[ELEMENTOS])):
+                if i > 0:
+                    ids = ids + ", "
+                ids = ids + str(pregunta[ELEMENTOS][i][ID])
+            print("    " + promedio_texto(pregunta[PROM_OPINION]) + " Pregunta " +
+                  pregunta[CODIGO] + ": (" + ids + ")")
+
+    print("Lista de encuestados:")
+    ids = ""
+    for i in range(len(lista)):
+        if i > 0:
+            ids = ids + ", "
+        ids = ids + str(lista[i][ID])
+    print("{" + ids + "}")
+
+
 if __name__ == "__main__":
     ruta = "entradas/ejemplo_enunciado.txt"
     if len(sys.argv) > 1:
         ruta = sys.argv[1]
 
     k, m, n_min, n_max, encuestados, temas = leer_archivo(ruta)
-    arreglo_temas, por_id = cargar_datos(encuestados, temas)
-    ordenar_encuestados(arreglo_temas)
-    ordenar_preguntas_y_temas(arreglo_temas)
-    for tema in arreglo_temas:
-        print(tema[CODIGO], tema[PROM_OPINION], tema[PROM_EXPERTICIA], tema[CANTIDAD])
-        for pregunta in tema[ELEMENTOS]:
-            ids = []
-            for e in pregunta[ELEMENTOS]:
-                ids.append(e[ID])
-            print("   ", pregunta[CODIGO], pregunta[PROM_OPINION],
-                  pregunta[PROM_EXPERTICIA], pregunta[CANTIDAD], ids)
-    lista = lista_encuestados(por_id)
-    ids = []
-    for e in lista:
-        ids.append(e[ID])
-    print("Lista:", ids)
+    arreglo_temas, lista = resolver(encuestados, temas)
+    mostrar_resultado(arreglo_temas, lista)
