@@ -175,6 +175,21 @@ def ordenar_preguntas_y_temas(temas):
     merge_sort(temas, 0, len(temas) - 1)
 
 
+# ---------------------------------------------------------------
+# Lista de todos los encuestados
+# ---------------------------------------------------------------
+
+def lista_encuestados(por_id):
+    # Primero se arma el arreglo de id mayor a id menor recorriendo por_id
+    # de atras hacia adelante. Luego COUNTING-SORT por experticia: como es
+    # estable, en un empate de experticia queda primero el de mayor id.
+    lista = []
+    for i in range(len(por_id) - 1, 0, -1):
+        if por_id[i] is not None:
+            lista.append(por_id[i])
+    return counting_sort(lista, EXPERTICIA)
+
+
 # Prueba rapida: python solucion1.py entradas/ejemplo_enunciado.txt
 if __name__ == "__main__":
     ruta = "entradas/ejemplo_enunciado.txt"
@@ -193,3 +208,8 @@ if __name__ == "__main__":
                 ids.append(e[ID])
             print("   ", pregunta[CODIGO], pregunta[PROM_OPINION],
                   pregunta[PROM_EXPERTICIA], pregunta[CANTIDAD], ids)
+    lista = lista_encuestados(por_id)
+    ids = []
+    for e in lista:
+        ids.append(e[ID])
+    print("Lista:", ids)
