@@ -1,0 +1,6 @@
+archivo K M N tiempo_ms
+ejemplo_enunciado.txt 2 2 12 0.030
+prueba1.txt 3 3 34 0.064
+prueba2.txt 10 10 1248 1.266
+prueba3.txt 30 20 18320 17.997
+prueba4.txt 60 40 96367 108.756
