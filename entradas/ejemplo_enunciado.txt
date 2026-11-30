@@ -1,0 +1,20 @@
+2 2 2 4
+12
+1,Sofia Garcia,1,6
+2,Alejandro Torres,7,10
+3,Valentina Rodriguez,9,0
+4,Juan Lopez,10,1
+5,Martina Martinez,7,0
+6,Sebastian Perez,8,9
+7,Camila Fernandez,2,7
+8,Mateo Gonzalez,4,7
+9,Isabella Diaz,7,5
+10,Daniel Ruiz,2,9
+11,Luciana Sanchez,1,7
+12,Lucas Vasquez,6,8
+Tema 1
+10 2
+1 9 12 6
+Tema 2
+11 8 7
+3 4 5
