@@ -115,6 +115,66 @@ def ordenar_encuestados(temas):
             pregunta[ELEMENTOS] = radix_sort(pregunta[ELEMENTOS])
 
 
+# ---------------------------------------------------------------
+# Ordenamiento de preguntas y temas (Merge sort)
+# ---------------------------------------------------------------
+
+# Centinela del MERGE: hace el papel del infinito de clase. Tiene promedios y
+# cantidad negativos, asi que nunca le gana a una pregunta o tema de verdad.
+CENTINELA = [None, None, -1, -1, -1]
+
+
+def va_primero(a, b):
+    # True si a debe ir antes que b (o empatan en todo).
+    # Primero el mayor promedio de opinion, luego el mayor promedio de
+    # experticia y luego el que tenga mas encuestados.
+    if a[PROM_OPINION] != b[PROM_OPINION]:
+        return a[PROM_OPINION] > b[PROM_OPINION]
+    if a[PROM_EXPERTICIA] != b[PROM_EXPERTICIA]:
+        return a[PROM_EXPERTICIA] > b[PROM_EXPERTICIA]
+    return a[CANTIDAD] >= b[CANTIDAD]
+
+
+def merge(A, p, q, r):
+    # MERGE de clase: mezcla A[p..q] y A[q+1..r], que ya estan ordenados
+    n1 = q - p + 1
+    n2 = r - q
+    L = []
+    R = []
+    for i in range(n1):
+        L.append(A[p + i])
+    for j in range(n2):
+        R.append(A[q + 1 + j])
+    L.append(CENTINELA)
+    R.append(CENTINELA)
+
+    i = 0
+    j = 0
+    for k in range(p, r + 1):
+        if va_primero(L[i], R[j]):
+            A[k] = L[i]
+            i = i + 1
+        else:
+            A[k] = R[j]
+            j = j + 1
+
+
+def merge_sort(A, p, r):
+    # MERGE-SORT de clase
+    if p < r:
+        q = (p + r) // 2
+        merge_sort(A, p, q)
+        merge_sort(A, q + 1, r)
+        merge(A, p, q, r)
+
+
+def ordenar_preguntas_y_temas(temas):
+    for tema in temas:
+        preguntas = tema[ELEMENTOS]
+        merge_sort(preguntas, 0, len(preguntas) - 1)
+    merge_sort(temas, 0, len(temas) - 1)
+
+
 # Prueba rapida: python solucion1.py entradas/ejemplo_enunciado.txt
 if __name__ == "__main__":
     ruta = "entradas/ejemplo_enunciado.txt"
@@ -124,6 +184,7 @@ if __name__ == "__main__":
     k, m, n_min, n_max, encuestados, temas = leer_archivo(ruta)
     arreglo_temas, por_id = cargar_datos(encuestados, temas)
     ordenar_encuestados(arreglo_temas)
+    ordenar_preguntas_y_temas(arreglo_temas)
     for tema in arreglo_temas:
         print(tema[CODIGO], tema[PROM_OPINION], tema[PROM_EXPERTICIA], tema[CANTIDAD])
         for pregunta in tema[ELEMENTOS]:
