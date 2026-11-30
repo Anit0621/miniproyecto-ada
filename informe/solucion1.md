@@ -222,3 +222,111 @@ encuestados con la misma experticia conservan ese orden, o sea, queda primero el
   todas las preguntas guardando la mayor y la menor (en un empate se queda la primera).
 - Encuestado con mayor y menor experticia: son el primero y el último de la lista ordenada.
 - Encuestado con mayor y menor opinión y los promedios generales: un recorrido por la lista.
+
+## 4. Complejidad teórica
+
+Notación: **N** = número total de encuestados, **K** = temas, **M** = preguntas por tema,
+**P = K·M** = número de preguntas y **n_i** = encuestados de la pregunta i, con
+Σ n_i = N. Como cada pregunta tiene al menos Nmin ≥ 1 encuestados, **P ≤ N**.
+
+### 4.1 COUNTING-SORT-DESC
+
+Análisis por bloques, como en clase (k = 10 es constante):
+
+| Bloque | Veces |
+|---|---|
+| Líneas 2–3 (inicializar C) | k + 1 |
+| Líneas 4–5 (contar) | n |
+| Líneas 6–7 (acumular) | k |
+| Líneas 8–10 (pasar a B) | n |
+
+T(n) = O(2n + 2k + 1). Como k = 10 es constante, **T(n) = O(n)**. No hay mejor ni peor
+caso: los cuatro ciclos se repiten siempre el mismo número de veces, sin importar cómo
+vengan los datos, así que T(n) = Θ(n).
+
+Tabla de los pasos de clase (operación básica: línea 9, poner un elemento en B):
+
+| | |
+|---|---|
+| Tamaño de entrada | n, el número de elementos del arreglo A |
+| Operación básica | Línea 9 |
+| Depende exclusivamente del tamaño de entrada | Sí |
+| Expresión del # de veces que se ejecuta la operación básica | Σ_{j=1}^{n} 1 |
+| Forma explícita de la expresión | n |
+| Orden de crecimiento | Θ(n) |
+
+### 4.2 RADIX-SORT-ENCUESTADOS
+
+Según clase, RADIX-SORT es O(d·(n + k)). Aquí d = 2 y k = 10, entonces para una pregunta
+con n_i encuestados es O(2(n_i + 10)) = **O(n_i)**.
+
+Para todas las preguntas (ORDENAR-ENCUESTADOS):
+
+T = Σ_{i=1}^{P} O(n_i + 10) = O(N + 10P) = **O(N)**, porque P ≤ N.
+
+### 4.3 MERGE-SORT de preguntas y temas
+
+VA-PRIMERO hace a lo sumo 3 comparaciones, así que cuesta O(1), y MERGE sigue siendo lineal
+en el número de elementos que mezcla. La recurrencia es la de clase:
+
+```
+T(n)= ⎧ 1                    n=1
+      ⎩ 1 + 2T(n/2) + n      n>1
+```
+
+Por el método maestro: a = 2, b = 2, f(n) = n + 1.
+
+n^{log_b a} = n^{log_2 2} = n  Vs  f(n) = n + 1
+
+Es f(n) = Θ(n^{log_b a}) ?  Es n + 1 = Θ(n) ?  Sí, por lo tanto, se cumple que:
+**T(n) = Θ(n lg n)**.
+
+MERGE-SORT no tiene mejor ni peor caso: siempre divide en dos mitades y MERGE siempre
+recorre de p a r.
+
+- Ordenar las M preguntas de cada tema: K · Θ(M lg M) = Θ(P lg M).
+- Ordenar los K temas: Θ(K lg K).
+
+### 4.4 Demás pasos
+
+| Paso | Complejidad |
+|---|---|
+| CARGAR-DATOS (porId, preguntas y promedios) | O(N + maxId + P) = O(N) si los id van de 1 a N |
+| LISTA-ENCUESTADOS (recorrer porId + COUNTING-SORT) | O(maxId + N) = O(N) |
+| Datos extra (recorrer preguntas y lista) | O(P + N) = O(N) |
+| Mostrar el resultado | O(N + P) = O(N) |
+
+### 4.5 Complejidad total
+
+T(N, K, M) = O(N) + Θ(P lg M) + Θ(K lg K) + O(N)
+
+**T = O(N + K·M lg M + K lg K)**
+
+Como cada pregunta tiene al menos Nmin encuestados, N ≥ K·M·Nmin. En las instancias del
+proyecto N es mucho más grande que K·M, así que el término que manda es **N** y el tiempo
+debería crecer de forma **lineal** con el número de encuestados.
+
+Espacio extra: los arreglos B, C, L y R y la lista, todos O(N).
+
+## 5. Resultados: tiempo teórico vs. real
+
+Los tiempos se midieron con `tiempos_solucion1.py`, que corre cada archivo 5 veces y saca
+el promedio. Solo se mide la solución (cargar en los arreglos y ordenar), no la lectura del
+archivo ni la impresión. Los datos quedan en `resultados/tiempos_solucion1.txt`.
+
+| Archivo | K | M | N | Tiempo (ms) | Tiempo / N (µs) |
+|---|---|---|---|---|---|
+| ejemplo_enunciado.txt | 2 | 2 | 12 | 0.030 | 2.50 |
+| prueba1.txt | 3 | 3 | 34 | 0.064 | 1.88 |
+| prueba2.txt | 10 | 10 | 1248 | 1.266 | 1.01 |
+| prueba3.txt | 30 | 20 | 18320 | 17.997 | 0.98 |
+| prueba4.txt | 60 | 40 | 96367 | 108.756 | 1.13 |
+
+Si el tiempo es lineal en N, el cociente tiempo / N debe ser casi constante. Desde
+prueba2 hasta prueba4, N crece unas 77 veces y el cociente se queda cerca de 1 µs por
+encuestado, lo que coincide con el análisis O(N). En los dos archivos más pequeños el
+cociente es mayor porque con tan pocos datos pesan más los costos fijos (crear los arreglos
+C, llamar las funciones, etc.).
+
+El término K·M lg M casi no se nota: en prueba4 hay 2400 preguntas contra 96367
+encuestados.
