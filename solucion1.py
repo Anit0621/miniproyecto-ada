@@ -74,6 +74,47 @@ def cargar_datos(encuestados, temas):
     return arreglo_temas, por_id
 
 
+# ---------------------------------------------------------------
+# Ordenamiento de los encuestados de cada pregunta
+# ---------------------------------------------------------------
+
+def counting_sort(A, campo):
+    # COUNTING-SORT de clase. Las claves (experticia u opinion) van de 0 a 10.
+    # Como se quiere de mayor a menor se usa la clave 10 - valor.
+    # Es estable: los que tienen la misma clave quedan en el orden que traian.
+    k = 10
+    C = [0] * (k + 1)
+    B = [None] * len(A)
+
+    for j in range(len(A)):
+        clave = k - A[j][campo]
+        C[clave] = C[clave] + 1
+    # C[i] queda con el numero de elementos con clave <= i
+    for i in range(1, k + 1):
+        C[i] = C[i] + C[i - 1]
+    # Se recorre de atras hacia adelante para que sea estable
+    for j in range(len(A) - 1, -1, -1):
+        clave = k - A[j][campo]
+        B[C[clave] - 1] = A[j]
+        C[clave] = C[clave] - 1
+
+    return B
+
+
+def radix_sort(A):
+    # RADIX-SORT de clase con d = 2 "digitos": primero el menos importante
+    # (experticia) y luego el mas importante (opinion), con un ordenamiento estable.
+    A = counting_sort(A, EXPERTICIA)
+    A = counting_sort(A, OPINION)
+    return A
+
+
+def ordenar_encuestados(temas):
+    for tema in temas:
+        for pregunta in tema[ELEMENTOS]:
+            pregunta[ELEMENTOS] = radix_sort(pregunta[ELEMENTOS])
+
+
 # Prueba rapida: python solucion1.py entradas/ejemplo_enunciado.txt
 if __name__ == "__main__":
     ruta = "entradas/ejemplo_enunciado.txt"
@@ -82,8 +123,12 @@ if __name__ == "__main__":
 
     k, m, n_min, n_max, encuestados, temas = leer_archivo(ruta)
     arreglo_temas, por_id = cargar_datos(encuestados, temas)
+    ordenar_encuestados(arreglo_temas)
     for tema in arreglo_temas:
         print(tema[CODIGO], tema[PROM_OPINION], tema[PROM_EXPERTICIA], tema[CANTIDAD])
         for pregunta in tema[ELEMENTOS]:
+            ids = []
+            for e in pregunta[ELEMENTOS]:
+                ids.append(e[ID])
             print("   ", pregunta[CODIGO], pregunta[PROM_OPINION],
-                  pregunta[PROM_EXPERTICIA], pregunta[CANTIDAD])
+                  pregunta[PROM_EXPERTICIA], pregunta[CANTIDAD], ids)
