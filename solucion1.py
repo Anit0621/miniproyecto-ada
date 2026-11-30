@@ -229,6 +229,71 @@ def mostrar_resultado(temas, lista):
     print("{" + ids + "}")
 
 
+# ---------------------------------------------------------------
+# Datos extra que pide el enunciado
+# ---------------------------------------------------------------
+
+def encuestado_texto(e):
+    return ("(" + str(e[ID]) + ", Nombre:'" + e[NOMBRE] + "', Experticia:" +
+            str(e[EXPERTICIA]) + ", Opinion:" + str(e[OPINION]) + ")")
+
+
+def pregunta_texto(pregunta, campo):
+    return promedio_texto(pregunta[campo]) + " Pregunta: " + pregunta[CODIGO]
+
+
+def mostrar_estadisticas(temas, lista):
+    # Preguntas con mayor y menor promedio: un solo recorrido por todas las
+    # preguntas. En un empate se queda la primera que aparece.
+    primera = temas[0][ELEMENTOS][0]
+    mayor_opinion = primera
+    menor_opinion = primera
+    mayor_experticia = primera
+    menor_experticia = primera
+    for tema in temas:
+        for pregunta in tema[ELEMENTOS]:
+            if pregunta[PROM_OPINION] > mayor_opinion[PROM_OPINION]:
+                mayor_opinion = pregunta
+            if pregunta[PROM_OPINION] < menor_opinion[PROM_OPINION]:
+                menor_opinion = pregunta
+            if pregunta[PROM_EXPERTICIA] > mayor_experticia[PROM_EXPERTICIA]:
+                mayor_experticia = pregunta
+            if pregunta[PROM_EXPERTICIA] < menor_experticia[PROM_EXPERTICIA]:
+                menor_experticia = pregunta
+
+    # La lista ya esta ordenada por experticia: el primero tiene la mayor
+    # y el ultimo la menor. Para la opinion se hace un recorrido.
+    n = len(lista)
+    mas_experto = lista[0]
+    menos_experto = lista[n - 1]
+    mayor_op = lista[0]
+    menor_op = lista[0]
+    suma_experticia = 0
+    suma_opinion = 0
+    for e in lista:
+        if e[OPINION] > mayor_op[OPINION]:
+            mayor_op = e
+        if e[OPINION] < menor_op[OPINION]:
+            menor_op = e
+        suma_experticia = suma_experticia + e[EXPERTICIA]
+        suma_opinion = suma_opinion + e[OPINION]
+
+    print()
+    print("Resultados:")
+    print("Pregunta con mayor promedio de opinion: " + pregunta_texto(mayor_opinion, PROM_OPINION))
+    print("Pregunta con menor promedio de opinion: " + pregunta_texto(menor_opinion, PROM_OPINION))
+    print("Pregunta con mayor promedio de experticia: " +
+          pregunta_texto(mayor_experticia, PROM_EXPERTICIA))
+    print("Pregunta con menor promedio de experticia: " +
+          pregunta_texto(menor_experticia, PROM_EXPERTICIA))
+    print("Encuestado con mayor experticia: " + encuestado_texto(mas_experto))
+    print("Encuestado con menor experticia: " + encuestado_texto(menos_experto))
+    print("Encuestado con mayor opinion: " + encuestado_texto(mayor_op))
+    print("Encuestado con menor opinion: " + encuestado_texto(menor_op))
+    print("Promedio de experticia de los encuestados: " + format(suma_experticia / n, ".2f"))
+    print("Promedio de opinion de los encuestados: " + format(suma_opinion / n, ".2f"))
+
+
 if __name__ == "__main__":
     ruta = "entradas/ejemplo_enunciado.txt"
     if len(sys.argv) > 1:
@@ -237,3 +302,4 @@ if __name__ == "__main__":
     k, m, n_min, n_max, encuestados, temas = leer_archivo(ruta)
     arreglo_temas, lista = resolver(encuestados, temas)
     mostrar_resultado(arreglo_temas, lista)
+    mostrar_estadisticas(arreglo_temas, lista)
